@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:foody2/shared/custom_text.dart';
 import 'package:gap/gap.dart';
 
+import '../../../shared/shadow_widget.dart';
+
 class CardWidget extends StatelessWidget {
   const CardWidget({
     super.key,
@@ -29,7 +31,19 @@ class CardWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(child: Image.asset(image, width: 100, fit: BoxFit.cover)),
+              Center(
+                child: Stack(
+                  alignment: Alignment.bottomCenter,
+                  clipBehavior: Clip.none,
+                  children: [
+                    const Positioned(
+                      bottom: -7,
+                      child: BurgerFloorShadow(width: 180, height: 45),
+                    ),
+                    Image.asset(image, width: 100, fit: BoxFit.contain),
+                  ],
+                ),
+              ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

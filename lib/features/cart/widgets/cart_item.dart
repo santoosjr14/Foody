@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/custom_button.dart';
 import '../../../shared/custom_text.dart';
+import '../../../shared/shadow_widget.dart';
 
 class CartItem extends StatefulWidget {
   const CartItem({
@@ -39,7 +40,21 @@ class _CartItemState extends State<CartItem> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Image.asset(widget.image, width: 100),
+                  Stack(
+                    alignment: Alignment.bottomCenter,
+                    clipBehavior: Clip.none,
+                    children: [
+                      const Positioned(
+                        bottom: -5,
+                        child: BurgerFloorShadow(width: 180, height: 45),
+                      ),
+                      Image.asset(
+                        widget.image,
+                        width: 100,
+                        fit: BoxFit.contain,
+                      ),
+                    ],
+                  ),
                   CustomText(
                     text: widget.title,
                     weight: FontWeight.bold,
