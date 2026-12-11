@@ -121,7 +121,7 @@ class _CartItemState extends State<CartItem> {
                       ),
                     ],
                   ),
-                  Gap(35),
+                  Gap(30),
                   CustomButton(text: 'Remove', height: 40, width: 140),
                 ],
               ),

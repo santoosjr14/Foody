@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foody2/core/constants/app_colors.dart';
 import 'package:foody2/shared/custom_text.dart';
 import 'package:gap/gap.dart';
 
@@ -21,13 +22,18 @@ class CardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 195,
+      height: 200,
       width: 175,
       child: Card(
         color: Colors.white,
         elevation: 3,
         child: Padding(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.only(
+            left: 10,
+            right: 10,
+            top: 5,
+            bottom: 5,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -45,8 +51,10 @@ class CardWidget extends StatelessWidget {
                 ),
               ),
               Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Gap(10),
                   CustomText(
                     text: title,
                     color: Colors.black87,
@@ -54,10 +62,16 @@ class CardWidget extends StatelessWidget {
                   ),
                   CustomText(text: decoration, color: Colors.grey.shade600),
                   Gap(3),
-                  CustomText(
-                    text: '⭐ $rate',
-                    color: Colors.black87,
-                    weight: FontWeight.bold,
+                  Row(
+                    children: [
+                      CustomText(
+                        text: '⭐ $rate',
+                        color: Colors.black87,
+                        weight: FontWeight.bold,
+                      ),
+                      Spacer(),
+                      Icon(Icons.favorite_border, color: AppColors.primryColor),
+                    ],
                   ),
                 ],
               ),

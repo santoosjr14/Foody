@@ -24,7 +24,7 @@ class _HomeViewState extends State<HomeView> {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Column(
             children: [
-              Gap(60),
+              Gap(50),
 
               ///Header
               UsernameHeader(),
@@ -36,7 +36,6 @@ class _HomeViewState extends State<HomeView> {
 
               ///Catogries
               CatogtiesWidget(),
-              Gap(3),
 
               ///Card
               Expanded(
@@ -44,7 +43,7 @@ class _HomeViewState extends State<HomeView> {
                   itemCount: 6,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    mainAxisExtent: 200,
+                    mainAxisExtent: 205,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
                   ),
@@ -68,6 +67,7 @@ class _HomeViewState extends State<HomeView> {
                   }),
                 ),
               ),
+              Gap(10),
             ],
           ),
         ),

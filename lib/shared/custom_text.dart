@@ -20,6 +20,9 @@ class CustomText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       textAlign: textAlign,
+      textScaler: TextScaler.linear(1.0),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
       text,
       style: TextStyle(
         color: color,

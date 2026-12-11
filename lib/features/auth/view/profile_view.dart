@@ -19,10 +19,19 @@ class _ProfileViewState extends State<ProfileView> {
 
   @override
   void initState() {
+    super.initState();
+
     _name.text = 'Santos';
     _email.text = 'Santos@gmail.com';
     _address.text = 'Alexandria 2 street aya kalmm ';
-    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _email.dispose();
+    _address.dispose();
+    super.dispose();
   }
 
   @override
@@ -33,159 +42,194 @@ class _ProfileViewState extends State<ProfileView> {
       },
       child: Scaffold(
         backgroundColor: AppColors.primryColor,
+
         appBar: AppBar(
           backgroundColor: AppColors.primryColor,
           iconTheme: const IconThemeData(color: Colors.white),
-          actions: [
+          actions: const [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: EdgeInsets.symmetric(horizontal: 12),
               child: Icon(Icons.settings, color: Colors.white),
             ),
           ],
         ),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Column(
-            children: [
-              Gap(10),
-              Center(
-                child: Container(
-                  height: 120,
-                  width: 120,
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(
-                        'assets/imgs/test_images/profilepic.jpg',
-                      ),
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                    color: Colors.grey,
-                    border: Border.all(width: 3, color: Colors.white),
-                  ),
-                ),
-              ),
-              Gap(20),
-              CustomProfileTxtfield(controller: _name, labelText: 'Name'),
-              Gap(25),
-              CustomProfileTxtfield(controller: _email, labelText: 'Email'),
-              Gap(25),
-              CustomProfileTxtfield(controller: _address, labelText: 'Address'),
-              Gap(30),
-              Divider(
-                color: Colors.white,
-                endIndent: 25,
-                indent: 25,
-                thickness: 1.09,
-              ),
-              Gap(20),
 
-              ///Visa
-              Container(
-                height: 80,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  color: const Color(0xffF3F4F6),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    children: [
-                      Image.asset(
-                        'assets/imgs/cash.png',
-                        width: 65,
-                        color: Colors.blue.shade800,
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Column(
+              children: [
+                const Gap(10),
+
+                Center(
+                  child: Container(
+                    height: 120,
+                    width: 120,
+                    decoration: BoxDecoration(
+                      image: const DecorationImage(
+                        image: AssetImage(
+                          'assets/imgs/test_images/profilepic.jpg',
+                        ),
+                        fit: BoxFit.cover,
                       ),
-                      const Gap(15),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CustomText(
-                            text: 'Debit card',
-                            size: 14,
-                            color: Colors.black87,
-                          ),
-                          const Gap(5),
-                          CustomText(
-                            text: '3566 **** **** 0505',
-                            size: 14,
-                            color: Colors.grey.shade600,
-                          ),
-                        ],
-                      ),
-                      const Spacer(),
-                      CustomText(text: 'Default', color: Colors.black54),
-                    ],
+                      borderRadius: BorderRadius.circular(12),
+                      color: Colors.grey,
+                      border: Border.all(width: 3, color: Colors.white),
+                    ),
                   ),
                 ),
-              ),
-              Gap(20),
-            ],
+
+                const Gap(20),
+
+                CustomProfileTxtfield(controller: _name, labelText: 'Name'),
+
+                const Gap(25),
+
+                CustomProfileTxtfield(controller: _email, labelText: 'Email'),
+
+                const Gap(25),
+
+                CustomProfileTxtfield(
+                  controller: _address,
+                  labelText: 'Address',
+                ),
+
+                const Gap(30),
+
+                const Divider(
+                  color: Colors.white,
+                  endIndent: 25,
+                  indent: 25,
+                  thickness: 1.09,
+                ),
+
+                const Gap(20),
+
+                // Visa
+                Container(
+                  height: 80,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    color: const Color(0xffF3F4F6),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      children: [
+                        Image.asset(
+                          'assets/imgs/cash.png',
+                          width: 65,
+                          color: Colors.blue.shade800,
+                        ),
+
+                        const Gap(15),
+
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CustomText(
+                              text: 'Debit card',
+                              size: 14,
+                              color: Colors.black87,
+                            ),
+
+                            const Gap(5),
+
+                            CustomText(
+                              text: '3566 **** **** 0505',
+                              size: 14,
+                              color: Colors.grey.shade600,
+                            ),
+                          ],
+                        ),
+
+                        const Spacer(),
+
+                        CustomText(text: 'Default', color: Colors.black54),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const Gap(20),
+              ],
+            ),
           ),
         ),
+
         bottomSheet: Container(
           height: 115,
           decoration: BoxDecoration(color: AppColors.primryColor),
           child: Row(
             children: [
-              ///edit_profile
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 25,
-                ),
-                child: Container(
-                  height: 65,
-                  width: 180,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(15),
+              // Edit Profile
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 25,
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CustomText(
-                        text: 'Edit Profile',
-                        color: AppColors.primryColor,
-                        size: 18,
-                      ),
-                      Gap(15),
-                      Image.asset(
-                        'assets/imgs/icons/edit.png',
-                        width: 25,
-                        color: AppColors.primryColor,
-                      ),
-                    ],
+                  child: Container(
+                    height: 65,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomText(
+                          text: 'Edit Profile',
+                          color: AppColors.primryColor,
+                          size: 18,
+                        ),
+
+                        const Gap(15),
+
+                        Image.asset(
+                          'assets/imgs/icons/edit.png',
+                          width: 25,
+                          color: AppColors.primryColor,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
 
-              ///logout
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 3,
-                  vertical: 25,
-                ),
-                child: Container(
-                  height: 65,
-                  width: 180,
-                  decoration: BoxDecoration(
-                    color: AppColors.primryColor,
-                    border: Border.all(color: Colors.white, width: 3),
-                    borderRadius: BorderRadius.circular(15),
+              // Logout
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 3,
+                    vertical: 25,
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CustomText(
-                        text: 'Log out',
-                        color: Colors.white,
-                        size: 18,
-                      ),
-                      Gap(15),
-                      Image.asset('assets/imgs/icons/sign-out.png', width: 25),
-                    ],
+                  child: Container(
+                    height: 65,
+                    decoration: BoxDecoration(
+                      color: AppColors.primryColor,
+                      border: Border.all(color: Colors.white, width: 3),
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomText(
+                          text: 'Log out',
+                          color: Colors.white,
+                          size: 18,
+                        ),
+
+                        const Gap(15),
+
+                        Image.asset(
+                          'assets/imgs/icons/sign-out.png',
+                          width: 25,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
