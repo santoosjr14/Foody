@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CustomFormfiled extends StatefulWidget {
   const CustomFormfiled({
@@ -6,10 +7,13 @@ class CustomFormfiled extends StatefulWidget {
     required this.hint,
     required this.isPssword,
     this.controller,
+    this.validator,
   });
+
   final String hint;
   final bool isPssword;
   final TextEditingController? controller;
+  final String? Function(String?)? validator;
 
   @override
   State<CustomFormfiled> createState() => _CustomFormfiledState();
@@ -21,27 +25,27 @@ class _CustomFormfiledState extends State<CustomFormfiled> {
   @override
   void initState() {
     _obscureText = widget.isPssword;
-
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    // TextEditingController controller = TextEditingController();
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 15),
       child: TextFormField(
         controller: widget.controller,
         validator: (value) {
           if (value == null || value.isEmpty) {
-            return 'plaese fill ${widget.hint} ';
+            return 'Please fill ${widget.hint}';
           }
-          null;
-          return null;
+
+          return widget.validator?.call(value);
         },
         obscureText: _obscureText,
         cursorColor: Colors.white,
+        inputFormatters: [
+          if (widget.hint == 'Name') LengthLimitingTextInputFormatter(30),
+        ],
         decoration: InputDecoration(
           suffixIcon: widget.isPssword == true
               ? GestureDetector(

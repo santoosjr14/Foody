@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:foody2/core/constants/app_colors.dart';
 import 'package:foody2/core/constants/app_logo.dart';
+import 'package:foody2/core/network/api_error.dart';
+import 'package:foody2/features/auth/data/auth_repo.dart';
 import 'package:foody2/features/auth/view/signup_view.dart';
 import 'package:foody2/features/auth/widgets/custom_btn.dart';
 import 'package:foody2/root.dart';
@@ -16,10 +18,43 @@ class LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<LoginView> {
-  //TextEditingController _email = TextEditingController();
-  //TextEditingController _password = TextEditingController();
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
+
+  final AuthRepo authRepo = AuthRepo();
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> login() async {
+    try {
+      await authRepo.login(_email.text.trim(), _password.text);
+
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => Root()),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      String errorMsg = "Something went wrong";
+
+      if (e is ApiError) {
+        errorMsg = e.message;
+      }
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(errorMsg)));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,12 +77,16 @@ class _LoginViewState extends State<LoginView> {
                     child: Column(
                       children: [
                         Gap(180),
+
                         AppLogo(color: AppColors.primryColor, size: 80),
+
                         CustomText(
                           text: 'Welcome to our best Food App',
                           color: AppColors.primryColor,
                         ),
+
                         Gap(70),
+
                         Expanded(
                           child: Container(
                             width: double.infinity,
@@ -65,25 +104,56 @@ class _LoginViewState extends State<LoginView> {
                               child: Column(
                                 children: [
                                   Gap(30),
+
+                                  // Email
                                   CustomFormfiled(
                                     hint: 'Email',
                                     isPssword: false,
-                                    // controller: _email,
+                                    controller: _email,
+                                    validator: (value) {
+                                      if (value == null ||
+                                          !RegExp(
+                                            r'^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$',
+                                          ).hasMatch(value)) {
+                                        return 'Please enter a valid email';
+                                      }
+                                      return null;
+                                    },
                                   ),
+
                                   Gap(10),
-                                  GestureDetector(
-                                    child: CustomFormfiled(
-                                      hint: 'Password',
-                                      isPssword: true,
-                                      // controller: _password,
-                                    ),
+
+                                  // Password
+                                  CustomFormfiled(
+                                    hint: 'Password',
+                                    isPssword: true,
+                                    controller: _password,
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return 'Please enter your password';
+                                      }
+                                      return null;
+                                    },
                                   ),
+
                                   Gap(15),
+
+                                  // Login Button
                                   CustomBtn(
+                                    ontap: () {
+                                      if (_formkey.currentState?.validate() ??
+                                          false) {
+                                        FocusScope.of(context).unfocus();
+                                        login();
+                                      }
+                                    },
                                     text: 'Login',
                                     color: AppColors.primryColor,
                                   ),
+
                                   Gap(10),
+
+                                  // Create Account
                                   CustomBtn(
                                     text: 'Create Account ?',
                                     color: Colors.white,
@@ -97,10 +167,13 @@ class _LoginViewState extends State<LoginView> {
                                       );
                                     },
                                   ),
+
                                   Gap(2),
+
+                                  // Continue as Guest
                                   TextButton(
                                     onPressed: () {
-                                      Navigator.push(
+                                      Navigator.pushReplacement(
                                         context,
                                         MaterialPageRoute(
                                           builder: (c) => Root(),

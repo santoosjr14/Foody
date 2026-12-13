@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foody2/core/constants/app_colors.dart';
+import 'package:foody2/features/auth/view/login_view.dart';
 import 'package:foody2/features/auth/widgets/custom_profile_txtfield.dart';
 import 'package:gap/gap.dart';
 
@@ -216,10 +217,20 @@ class _ProfileViewState extends State<ProfileView> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        CustomText(
-                          text: 'Log out',
-                          color: Colors.white,
-                          size: 18,
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => LoginView(),
+                              ),
+                            );
+                          },
+                          child: CustomText(
+                            text: 'Log out',
+                            color: Colors.white,
+                            size: 18,
+                          ),
                         ),
 
                         const Gap(15),
